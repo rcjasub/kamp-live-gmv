@@ -1,5 +1,5 @@
 import { Cleaning, Method, Products, money, num } from "@/components/report";
-import StreamSkyline from "@/components/ui/stream-skyline";
+import SalesBars from "@/components/ui/sales-bars";
 import r from "@/data/report.json";
 
 /** "20:30" -> "8:30 PM" */
@@ -39,17 +39,18 @@ export default function App() {
           <p className="mt-2 text-[17px] text-[#6e6e73]">What the stream sold, in three answers.</p>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-3">
-            <Answer n={1} label="Total sales">
+            <Answer label="Total sales">
               <Big>{money(r.total)}</Big>
-              <Small>from {num(r.orders)} orders</Small>
+              <Small>from {num(r.orders)} completed orders</Small>
+              <Small>{money(r.orderedTotal)} if later refunds are counted</Small>
             </Answer>
-            <Answer n={2} label="Best 10 minutes">
+            <Answer label="Best 10 minutes">
               <Big>
                 {t12(peak.start, false)}–{t12(peak.end)}
               </Big>
               <Small>{money(peak.gmv)} in sales</Small>
             </Answer>
-            <Answer n={3} label="Top 3 products">
+            <Answer label="Top 3 products">
               <ol className="mt-1 space-y-1">
                 {r.products.slice(0, 3).map((p, i) => (
                   <li key={p.name} className="flex items-baseline justify-between gap-3 text-[15px]">
@@ -65,13 +66,7 @@ export default function App() {
         </header>
 
         {/* ------------------------------------------------ the chart */}
-        <StreamSkyline
-          title="Sales every 10 minutes"
-          subtitle="Point at a bar to see that time. Switch to 3D and drag to spin it."
-          rows={[{ short: "All products", name: "All products" }]}
-          cols={r.blocks}
-          cells={[r.blockTable.map((b) => ({ gmv: b.gmv, orders: b.orders, units: b.units }))]}
-        />
+        <SalesBars title="Sales every 10 minutes" blocks={r.blockTable} />
 
         {/* ------------------------------------------------ cleaning, in four lines */}
         <section>
@@ -81,7 +76,7 @@ export default function App() {
           </p>
           <ul className="mt-4 divide-y divide-[#f0f0f2] rounded-[20px] bg-white px-5 shadow-[0_0_0_1px_rgba(0,0,0,.05)]">
             <Line n={step("Cancelled orders")} what="cancelled orders removed" why="no money was paid" />
-            <Line n={step("Refunded orders")} what="refunded orders removed" why="the money was given back" />
+            <Line n={step("Refunded orders")} what="refunded orders left out" why="the money was given back" />
             {brokenCount > 0 && (
               <Line
                 n={brokenCount}
@@ -106,8 +101,7 @@ export default function App() {
             {r.notes.map((n, i) => {
               const [, head = n, rest = ""] = n.match(/^\*\*(.+?)\*\*\s*(.*)$/) ?? [];
               return (
-                <li key={i} className="flex gap-3 rounded-[16px] bg-white px-5 py-3.5 shadow-[0_0_0_1px_rgba(0,0,0,.05)]">
-                  <span className="text-[15px] font-semibold text-[#257de0]">{i + 1}</span>
+                <li key={i} className="rounded-[16px] bg-white px-5 py-3.5 shadow-[0_0_0_1px_rgba(0,0,0,.05)]">
                   <div>
                     <p className="text-[15px] font-semibold">{head}</p>
                     {rest && <p className="mt-0.5 text-[13.5px] leading-relaxed text-[#6e6e73]">{rest.replace(/\*\*/g, "")}</p>}
@@ -138,7 +132,7 @@ export default function App() {
         </details>
 
         <footer className="text-[12.5px] text-[#86868b]">
-          "Sales" here means GMV: quantity × price − discount, for completed orders. Built from {r.source} by analysis.py.
+          "Sales" means quantity × price − discount, for completed orders (GMV). "Ordered" also counts orders refunded later. Built from {r.source} by analysis.py.
         </footer>
       </main>
     </div>
@@ -153,11 +147,11 @@ const Big = ({ children }: { children: React.ReactNode }) => (
 );
 const Small = ({ children }: { children: React.ReactNode }) => <p className="text-[14px] text-[#6e6e73]">{children}</p>;
 
-function Answer({ n, label, children }: { n: number; label: string; children: React.ReactNode }) {
+function Answer({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="rounded-[20px] bg-white p-5 shadow-[0_0_0_1px_rgba(0,0,0,.05)]">
       <p className="text-[13px] font-medium text-[#257de0]">
-        {n} · {label}
+        {label}
       </p>
       {children}
     </div>

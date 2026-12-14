@@ -2,7 +2,7 @@
 
 This project looks at the orders from one 3-hour live stream. It answers three questions: how much sold in every 10 minutes, which products sold best, and how the messy export was cleaned.
 
-**The full report is a small web app.** It has the chart (as bars, a heatmap, or a 3D view you can fly around), the top products, tips for the next stream, and every cleaning decision with the reason for it.
+**The full report is a small web app.** It has the 10-minute chart (switch between sales kept and everything ordered), the top products, tips for the next stream, and every cleaning decision with the reason for it.
 
 ![The report web app](output/app_preview.png)
 
@@ -12,7 +12,9 @@ This project looks at the orders from one 3-hour live stream. It answers three q
 - **Best 10 minutes:** 8:30–8:40 PM (Eastern), with $3,214 in sales
 - **Top 3 products:** Watercolor Pan Kit ($12,142), Glitter Gel Pen Set ($6,299) and Mini Easel Bundle ($6,287). The last two are nearly tied.
 
-"Sales" here means GMV: quantity × price − discount, counting completed orders only. Refunded and cancelled orders are left out.
+"Sales" here means GMV: quantity × price − discount, counting completed orders only. Refunded and cancelled orders are left out, so this is the money the brand kept.
+
+The app also shows **ordered sales: $44,707**, which counts orders that were refunded later. It's shown for each 10-minute block too, because a refund days later doesn't mean the host's pitch failed. 8:30–8:40 PM is still the best 10 minutes either way. Cancelled orders are left out of both numbers.
 
 ## Open the report
 
@@ -49,7 +51,7 @@ Run `python analysis.py path/to/new-export.csv` and the app shows the new stream
 
 **What AI wrote:** Claude Code wrote all the code: the data cleaning, the 10-minute and product calculations, the host tips, the GitHub Action and the web app. It also drafted the cleaning rules and this README.
 
-**What I did:** I set the plan and priorities, chose what to build (a web app with plain bars, a heatmap and a 3D view) and which UI components to use, and decided how the results should be presented.
+**What I did:** I set the plan and priorities, chose what to build (a web app with a bar chart that switches between sales kept and everything ordered) and which UI components to use, and decided how the results should be presented.
 
 **What I checked or fixed:** I tested the app myself and caught the first version of the page was too cluttered to understand. 
 <!-- TODO: after spot-checking the raw CSV yourself (e.g. 111 cancelled orders; KO-10012 = 2 × $9.00 − $1.80 = $16.20), add a sentence here saying what you checked. -->

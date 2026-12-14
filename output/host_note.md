@@ -1,5 +1,5 @@
-1. **Repeat what worked at 8:30 PM.** Sales peaked at $3,214 between 8:30 and 8:40 PM, led by Paint Marker 12 Pack selling 3.1× its usual amount. It was probably on screen then, so feature it again at about the same point in the show.
-2. **Lead with Watercolor Pan Kit.** It made 29% of all sales on its own. But it faded late (only 43% of its sales came in the second half), so bring it back in the last hour.
-3. **Give Glitter Gel Pen Set (24 ct) its own segment.** It was the steadiest seller of the night (#2 overall) without any big spike, so it sold well without a push.
-4. **Plan something for 9:10–9:40 PM.** The slowest 30 minutes made $1,729 per 10 minutes, against $2,340 for the whole stream. A giveaway or a flash deal would fill the dip.
-5. **Check Embroidery Starter Kit stock or listing.** 10% of its orders were cancelled, about twice the usual rate.
+1. **Do 8:30 PM again.** This was the best 10 minutes of the night, at $3,214. Paint Marker 12 Pack sold 44 units in those 10 minutes, about 3 times its usual. It was probably on screen, so show it again around the same time.
+2. **Start with Watercolor Pan Kit.** Your star product: 29% of all sales, almost double the #2 product. Open with it, and bring it back later in the show.
+3. **Let Glitter Gel Pen Set (24 ct) sell itself.** It sold steadily all night with no big spikes and still came in #2. It seems to sell without a special push, so extra screen time may be better spent on other products.
+4. **Fill the slow patch at 9:10–9:40 PM.** Sales ran about 25% below average for these 30 minutes. Try a giveaway or a quick deal.
+5. **Take a look at Embroidery Starter Kit.** 11 of its 108 orders were cancelled (10%), about twice the rate of other products. Check whether it's out of stock or the listing is confusing.

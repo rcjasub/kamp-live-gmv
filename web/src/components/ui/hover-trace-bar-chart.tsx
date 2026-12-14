@@ -7,6 +7,7 @@ import {
   ReferenceLine,
   Tooltip,
   XAxis,
+  YAxis,
   type BarShapeProps,
   type CartesianViewBox,
 } from "recharts";
@@ -43,6 +44,8 @@ export type HoverTraceBarChartProps = {
   colors?: { light: string[]; dark: string[] };
   /** the big number's and the trace label's number format */
   format?: Format;
+  /** fix the top of the scale, so two datasets can be compared bar for bar */
+  yMax?: number;
   className?: string;
 };
 
@@ -85,6 +88,7 @@ export function EvilHoverTraceBarChart({
   tickInterval = "preserveStartEnd",
   colors = { light: ["#18181b"], dark: ["#fafafa"] },
   format = CURRENCY,
+  yMax,
   className = "",
 }: HoverTraceBarChartProps) {
   const chartConfig = React.useMemo(
@@ -159,6 +163,8 @@ export function EvilHoverTraceBarChart({
             interval={tickInterval}
             tickFormatter={tickFormatter}
           />
+
+          <YAxis hide domain={[0, yMax ?? "auto"]} />
 
           <Tooltip cursor={false} content={() => null} />
 

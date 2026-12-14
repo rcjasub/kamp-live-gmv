@@ -8,4 +8,4 @@ Outside the stream,0,2000,Only 19:00–22:00 ET counts as the stream,
 Missing quantity or price,1,1999,"The sale can't be valued, so it's dropped rather than guessed",KO-11100
 Unknown status,0,1999,Can't tell whether the sale went through,
 Cancelled orders,111,1888,No money changed hands,
-Refunded orders,88,1800,The money went back to the buyer (shown separately),
+Refunded orders,88,1800,The money went back to the buyer (counted only in the chart's Ordered view),

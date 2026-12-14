@@ -20,50 +20,57 @@ def host_note(sales, valid, by_block):
     ten = pd.Timedelta("10min")
     notes = []
 
+    def times(x):
+        return "almost double" if 1.75 <= x < 2.05 else f"{x:.1f} times"
+
     # 1. Peak: which product over-indexed most in the peak block vs its own typical (median) block.
     peak = gmv.idxmax()
     lift = (p.loc[peak] / p.median().replace(0, float("nan"))).dropna()
     star = lift.idxmax()
-    notes.append(f"**Repeat what worked at {t12(peak)}.** Sales peaked at ${gmv.max():,.0f} between {t12(peak, False)} "
-                 f"and {t12(peak + ten)}, led by {star} selling {lift.max():.1f}× its usual amount. It was probably on "
-                 f"screen then, so feature it again at about the same point in the show.")
+    units = int(s[(s.block == peak) & (s.product_name == star)]["qty"].sum())
+    notes.append(f"**Do {t12(peak)} again.** This was the best 10 minutes of the night, at ${gmv.max():,.0f}. "
+                 f"{star} sold {units} units in those 10 minutes, about {lift.max():.0f} times its usual. "
+                 f"It was probably on screen, so show it again around the same time.")
 
-    # 2. Anchor product: biggest share. Flag if it faded in the second half.
+    # 2. Anchor product: biggest share. Suggest bringing it back only if it faded more than the stream did.
     share = p.sum() / total
     top = share.idxmax()
+    second = share.drop(top).max()
     half = len(p) // 2
-    late = p[top].iloc[half:].sum() / p[top].sum()
-    line = f"**Lead with {top}.** It made {share.max():.0%} of all sales on its own."
-    if late < 0.47:
-        line += f" But it faded late (only {late:.0%} of its sales came in the second half), so bring it back in the last hour."
-    notes.append(line)
+    faded = p[top].iloc[half:].sum() / p[top].sum() < p.iloc[half:].values.sum() / total - 0.03
+    notes.append(f"**Start with {top}.** Your star product: {share.max():.0%} of all sales, "
+                 f"{times(share.max() / second)} the #2 product. Open with it"
+                 + (", and bring it back later in the show." if faded else "."))
 
-    # 3. Steady seller: lowest block-to-block variation among the top half of products = sells without a push.
+    # 3. Steady seller: lowest block-to-block variation among the top half of products.
     contenders = share[share >= share.median()].index.drop(top, errors="ignore")
     cv = (p[contenders].std() / p[contenders].mean()).sort_values()
     if len(cv):
         steady = cv.index[0]
         rank = list(share.sort_values(ascending=False).index).index(steady) + 1
-        notes.append(f"**Give {steady} its own segment.** It was the steadiest seller of the night (#{rank} overall) "
-                     f"without any big spike, so it sold well without a push.")
+        notes.append(f"**Let {steady} sell itself.** It sold steadily all night with no big spikes and still came in "
+                     f"#{rank}. It seems to sell without a special push, so extra screen time may be better spent on "
+                     f"other products.")
 
     # 4. Weakest 30 minutes (after the warm-up block).
     roll = gmv.iloc[1:].rolling(3).sum().dropna()
     if len(roll):
         lo_end = roll.idxmin()
         lo_start = lo_end - pd.Timedelta("20min")
-        notes.append(f"**Plan something for {t12(lo_start, False)}–{t12(lo_end + ten)}.** The slowest 30 minutes made "
-                     f"${roll.min() / 3:,.0f} per 10 minutes, against ${gmv.mean():,.0f} for the whole stream. "
-                     f"A giveaway or a flash deal would fill the dip.")
+        below = round((1 - roll.min() / 3 / gmv.mean()) * 20) * 5  # to the nearest 5%
+        notes.append(f"**Fill the slow patch at {t12(lo_start, False)}–{t12(lo_end + ten)}.** Sales ran about "
+                     f"{below}% below average for these 30 minutes. Try a giveaway or a quick deal.")
 
     # 5. Cancellation outlier: at least 1.5x the median product rate and at least 5 cancellations.
     rate = valid.groupby("product_name")["status"].apply(lambda x: (x == "cancelled").mean())
     count = valid[valid.status == "cancelled"].groupby("product_name").size()
+    size = valid.groupby("product_name").size()
     flag = [(n, r) for n, r in rate.items() if r >= 1.5 * rate.median() and count.get(n, 0) >= 5]
     for n, r in sorted(flag, key=lambda x: -x[1])[:1]:
-        times = r / rate.median()
-        notes.append(f"**Check {n} stock or listing.** {r:.0%} of its orders were cancelled, "
-                     f"{'about twice' if 1.8 <= times < 2.3 else f'{times:.1f}×'} the usual rate.")
+        x = r / rate.median()
+        notes.append(f"**Take a look at {n}.** {count[n]} of its {size[n]} orders were cancelled ({r:.0%}), "
+                     f"{'about twice' if 1.8 <= x < 2.3 else f'{x:.1f} times'} the rate of other products. "
+                     f"Check whether it's out of stock or the listing is confusing.")
     return notes
 
 

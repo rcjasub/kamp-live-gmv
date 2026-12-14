@@ -8,6 +8,11 @@ export type Report = typeof report;
 export const money = (v: number, cents = false) =>
   "$" + v.toLocaleString("en-US", { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0 });
 export const num = (v: number) => v.toLocaleString("en-US");
+/** "20:30" -> "8:30 PM" */
+const t12 = (hhmm: string) => {
+  const [h, m] = hhmm.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+};
 
 /** **bold** in generated text becomes <strong> */
 export function Rich({ text }: { text: string }) {
@@ -124,7 +129,7 @@ export function Products({ r, cards = true }: { r: Report; cards?: boolean }) {
         <table className="w-full">
           <thead>
             <tr>
-              <th className={th}>Product</th><th className={thNum}>GMV</th><th className={thNum}>Share</th>
+              <th className={th}>Product</th><th className={thNum}>Kept</th><th className={thNum}>Share</th>
               <th className={thNum}>Units</th><th className={thNum}>Orders</th><th className={thNum}>Cancelled</th>
               <th className={thNum}>Refunded</th>
             </tr>
@@ -257,12 +262,17 @@ const Ids = ({ ids }: { ids: string[] }) => (
 // ---------------------------------------------------------------- method + checks
 export function Method({ r }: { r: Report }) {
   const items = [
-    { t: "GMV", d: <>Quantity × price − discount, added up over <b className="font-semibold text-[#1d1d1f]">completed</b> orders.</> },
+    { t: "Sales (GMV)", d: <>Quantity × price − discount, added up over <b className="font-semibold text-[#1d1d1f]">completed</b> orders.</> },
     { t: "Discounts", d: <>A dollar amount for the whole order line, not per item. Checked in the data, not assumed.</> },
-    { t: "Time", d: <>Eastern Time. The stream runs {r.window}, split into {r.blocks.length} blocks of 10 minutes.</> },
+    { t: "Time", d: <>Eastern Time. The stream runs {t12(r.blockTable[0].start)}–{t12(r.blockTable[r.blockTable.length - 1].end)}, split into {r.blocks.length} blocks of 10 minutes.</> },
     {
       t: "Refunds",
-      d: <>Not in GMV, because the buyer got the money back. If they were counted, GMV would be {money(r.total + r.refundedGmv)}.</>,
+      d: (
+        <>
+          Left out of the main number, because the money went back. Counting them, sales were {money(r.orderedTotal)}: the
+          chart's Ordered view shows this, since a refund days later doesn't mean the pitch failed. Cancelled orders count in neither.
+        </>
+      ),
     },
   ];
   return (
@@ -293,7 +303,7 @@ export function Method({ r }: { r: Report }) {
         <table className="w-full">
           <thead>
             <tr>
-              <th className={th}>Block (ET)</th><th className={thNum}>GMV</th><th className={thNum}>Orders</th>
+              <th className={th}>Block (ET)</th><th className={thNum}>Kept</th><th className={thNum}>Ordered</th><th className={thNum}>Orders</th>
               <th className={thNum}>Units</th><th className={thNum}>Cancelled</th><th className={thNum}>Refunded</th>
             </tr>
           </thead>
@@ -301,12 +311,13 @@ export function Method({ r }: { r: Report }) {
             {r.blockTable.map((b) => (
               <tr key={b.start}>
                 <td className={td}>{b.start}–{b.end}</td><td className={tdNum}>{money(b.gmv, true)}</td>
-                <td className={tdNum}>{b.orders}</td><td className={tdNum}>{b.units}</td>
+                <td className={tdNum}>{money(b.orderedGmv, true)}</td><td className={tdNum}>{b.orders}</td><td className={tdNum}>{b.units}</td>
                 <td className={tdNum}>{b.cancelled}</td><td className={tdNum}>{b.refunded}</td>
               </tr>
             ))}
             <tr className="font-semibold">
-              <td className={td}>Total</td><td className={tdNum}>{money(r.total, true)}</td><td className={tdNum}>{num(r.orders)}</td>
+              <td className={td}>Total</td><td className={tdNum}>{money(r.total, true)}</td>
+              <td className={tdNum}>{money(r.orderedTotal, true)}</td><td className={tdNum}>{num(r.orders)}</td>
               <td className={tdNum}>{num(r.blockTable.reduce((a, b) => a + b.units, 0))}</td>
               <td className={tdNum}>{r.cancelledOrders}</td><td className={tdNum}>{r.refundedOrders}</td>
             </tr>

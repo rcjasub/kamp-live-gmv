@@ -111,7 +111,7 @@ def clean(raw, start, end):
 
     valid = df
     step("Cancelled orders", "No money changed hands", df["status"] == "cancelled")
-    step("Refunded orders", "The money went back to the buyer (shown separately)", df["status"] == "refunded")
+    step("Refunded orders", "The money went back to the buyer (counted only in the chart's Ordered view)", df["status"] == "refunded")
     return df, valid, pd.DataFrame(log), fixes
 
 
@@ -134,7 +134,9 @@ def main():
 
     sales, valid, log, fixes = clean(raw, start, end)
     log.to_csv(out / "cleaning_log.csv", index=False)
-    sales.drop(columns=["ts"]).to_csv(out / "clean_orders.csv", index=False)
+    # write every timestamp in one format (ISO, Eastern), including the row that came in as "11/14/2026 08:47 PM"
+    sales.assign(timestamp=sales["ts"].map(lambda t: t.isoformat())).drop(columns=["ts"]).to_csv(
+        out / "clean_orders.csv", index=False)
 
     # --- GMV per 10-min block (empty blocks shown as 0) ---
     blocks = pd.date_range(start, end, freq="10min", inclusive="left")
@@ -144,6 +146,8 @@ def main():
                 .reindex(blocks, fill_value=0))
     by_block["cancelled"] = valid[valid.status == "cancelled"].groupby("block").size().reindex(blocks, fill_value=0)
     by_block["refunded"] = valid[valid.status == "refunded"].groupby("block").size().reindex(blocks, fill_value=0)
+    refunded_by_block = (valid[valid.status == "refunded"].groupby("block")["gmv"].sum()
+                         .reindex(blocks, fill_value=0))  # for the "ordered" (incl. later refunds) view
     by_block.index.name = "block_start"
     by_block.insert(0, "block_end", by_block.index + pd.Timedelta("10min"))
     by_block["gmv"] = by_block["gmv"].round(2)
@@ -170,8 +174,8 @@ def main():
     disc = valid[valid["discount"] > 0]
     disc_rate = (disc["discount"] / disc["gross_line"]).round(4)
     checks = [
-        ("The 10-minute blocks add up to total GMV", abs(by_block["gmv"].sum() - total) < 0.01),
-        ("The products add up to total GMV", abs(prod["gmv"].sum() - total) < 0.01),
+        ("The 10-minute blocks add up to total sales", abs(by_block["gmv"].sum() - total) < 0.01),
+        ("The products add up to total sales", abs(prod["gmv"].sum() - total) < 0.01),
         (f"Every raw row is accounted for ({len(raw):,} in = {int(log['rows_removed'].sum()):,} removed "
          f"+ {len(sales):,} counted)", log["rows_removed"].sum() + len(sales) == len(raw)),
         ("No timestamp was silently lost while parsing",
@@ -223,10 +227,12 @@ def main():
         "date": f"{start:%b %d, %Y}", "window": f"{start:%H:%M}–{end:%H:%M} ET",
         "total": round(float(total), 2), "orders": int(len(sales)), "aov": round(float(total / len(sales)), 2),
         "refundedGmv": round(float(refunded_gmv), 2), "refundedOrders": int(len(refunded)),
+        "orderedTotal": round(float(total + refunded_gmv), 2),
         "cancelledOrders": int((valid.status == "cancelled").sum()),
         "blocks": [t.strftime("%H:%M") for t in blocks],
         "blockTable": [{"start": t.strftime("%H:%M"), "end": (t + pd.Timedelta("10min")).strftime("%H:%M"),
-                        "gmv": float(r.gmv), "orders": int(r.orders), "units": int(r.units),
+                        "gmv": float(r.gmv), "orderedGmv": round(float(r.gmv + refunded_by_block[t]), 2),
+                        "orders": int(r.orders), "units": int(r.units),
                         "cancelled": int(r.cancelled), "refunded": int(r.refunded)} for t, r in by_block.iterrows()],
         "products": [{"name": n, "short": SHORT.get(n, n), "gmv": float(r.gmv), "share": float(r.share_pct),
                       "units": int(r.units), "orders": int(r.orders), "cancelled": int(r.cancelled),
