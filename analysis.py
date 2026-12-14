@@ -192,10 +192,14 @@ def main():
     gross_rank = prod["gmv_incl_refunds"].sort_values(ascending=False).index[:3].tolist()
     if gross_rank != prod.index[:3].tolist():
         a, b = prod.index[1], prod.index[2]
+        ref_a, ref_b = (prod.loc[x, "gmv_incl_refunds"] - prod.loc[x, "gmv"] for x in (a, b))
         caveats.append(f"#2 and #3 are only ${prod.loc[a, 'gmv'] - prod.loc[b, 'gmv']:,.2f} apart. If refunded orders "
                        f"were counted, {SHORT.get(b, b)} (${prod.loc[b, 'gmv_incl_refunds']:,.0f}) would edge ahead of "
-                       f"{SHORT.get(a, a)} (${prod.loc[a, 'gmv_incl_refunds']:,.0f}), because "
-                       f"{SHORT.get(a, a)} had more refunds. The same three products make the top 3 either way.")
+                       f"{SHORT.get(a, a)} (${prod.loc[a, 'gmv_incl_refunds']:,.0f}), because more money was refunded on "
+                       f"{SHORT.get(b, b)} (${ref_b:,.0f} against ${ref_a:,.0f})"
+                       + (f", even though {SHORT.get(a, a)} had more refunded orders ({int(prod.loc[a, 'refunded'])} "
+                          f"against {int(prod.loc[b, 'refunded'])})" if prod.loc[a, "refunded"] > prod.loc[b, "refunded"] else "")
+                       + ". The same three products make the top 3 either way.")
 
     print(log.drop(columns="examples").to_string(index=False))
     print(f"\nHeadline GMV (completed only): ${total:,.2f}  |  orders {len(sales)}  |  AOV ${total/len(sales):,.2f}")
