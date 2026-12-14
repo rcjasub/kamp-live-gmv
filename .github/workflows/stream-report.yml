@@ -1,0 +1,71 @@
+# After every stream: drop the order export into CSV/ and push.
+# This job builds the report for each new/changed CSV, commits it under reports/<file-name>/,
+# and (if a SLACK_WEBHOOK_URL secret is set) posts the headline + host note to Slack.
+name: Stream report
+
+on:
+  push:
+    paths: ["CSV/**.csv"]
+  workflow_dispatch:
+    inputs:
+      csv:
+        description: "CSV path to (re)process"
+        required: true
+        default: "CSV/kamp-live-orders-sample.csv"
+
+permissions:
+  contents: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Find the CSVs to process
+        id: files
+        run: |
+          if [ -n "${{ github.event.inputs.csv }}" ]; then
+            echo "${{ github.event.inputs.csv }}" > files.txt
+          else
+            base="${{ github.event.before }}"
+            git cat-file -e "$base" 2>/dev/null || base=$(git rev-list --max-parents=0 HEAD | tail -1)
+            git diff --name-only --diff-filter=AM "$base" HEAD -- 'CSV/*.csv' > files.txt || true
+          fi
+          cat files.txt
+
+      - name: Build reports
+        run: |
+          while read -r f; do
+            [ -z "$f" ] && continue
+            name=$(basename "$f" .csv)
+            python analysis.py "$f" --out "reports/$name"
+          done < files.txt
+
+      - name: Post to Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        if: env.SLACK_WEBHOOK_URL != ''
+        run: |
+          while read -r f; do
+            [ -z "$f" ] && continue
+            curl -sS -X POST -H 'Content-type: application/json' \
+              --data @"reports/$(basename "$f" .csv)/slack_message.json" "$SLACK_WEBHOOK_URL"
+          done < files.txt
+
+      - name: Commit reports
+        run: |
+          git config user.name "stream-report-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports
+          git diff --cached --quiet || git commit -m "Stream report for $(paste -sd ' ' files.txt)"
+          git push

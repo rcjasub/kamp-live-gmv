@@ -1,0 +1,11 @@
+rule,rows_removed,rows_remaining,reason,examples
+Raw rows in,0,2002,,
+Exact duplicates,1,2001,"The same order exported twice, not a second sale",KO-10301
+"Same order ID, different details",0,2001,Kept the latest version of the order,
+Test orders,1,2000,"Marked ""TEST ORDER do not ship"": not a real sale",KO-TEST1
+Unreadable timestamp,0,2000,Can't be placed in a 10-minute block,
+Outside the stream,0,2000,Only 19:00–22:00 ET counts as the stream,
+Missing quantity or price,1,1999,"The sale can't be valued, so it's dropped rather than guessed",KO-11100
+Unknown status,0,1999,Can't tell whether the sale went through,
+Cancelled orders,111,1888,No money changed hands,
+Refunded orders,88,1800,The money went back to the buyer (shown separately),

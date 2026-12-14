@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live stream report: Nov 14, 2026</title>
+<style>
+:root{--bg:#f6f6f4;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e6e6e6;--line:#ddd;
+ --bar:#257de0;--peak:#0f4a96;--track:#eef3fa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#2c2c2c;
+ --line:#333;--bar:#338ced;--peak:#84b9f3;--track:#22262c;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:24px;margin:0}h2{font-size:16px;margin:0 0 12px}.sub{color:var(--ink2);margin:4px 0 24px;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.tile,.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.label{color:var(--ink2);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.value{font-size:26px;font-weight:650;font-variant-numeric:tabular-nums;margin-top:2px}
+.card{margin-bottom:16px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:800px){.grid2{grid-template-columns:1fr}}
+#chart{position:relative}svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{fill:var(--ink2);font-size:11px}svg .peaklbl{fill:var(--ink);font-weight:650;font-size:12px}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;
+ padding:8px 10px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.12);opacity:0;transition:opacity .1s;white-space:nowrap}
+.tip b{font-size:14px}.muted{color:var(--ink2)}
+.prod{display:grid;grid-template-columns:22px 1fr auto;gap:4px 10px;align-items:center;margin-bottom:12px}
+.rank{color:var(--ink2);font-weight:650}.pname{font-weight:600}.pval{font-variant-numeric:tabular-nums;font-weight:600}
+.track{grid-column:2/4;height:8px;background:var(--track);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:0 4px 4px 0}
+.pmeta{grid-column:2/4;color:var(--ink2);font-size:12px}
+ol.notes{margin:0;padding-left:20px}ol.notes li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--ink2);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;font-weight:600}
+</style></head><body><main>
+<h1>Live stream report: Nov 14, 2026</h1><p class=sub>19:00–22:00 ET · GMV = qty × price − discount, completed orders only</p>
+<div class=tiles><div class=tile><div class=label>GMV</div><div class=value>$42,124</div></div><div class=tile><div class=label>Orders</div><div class=value>1,800</div></div><div class=tile><div class=label>Avg order</div><div class=value>$23.40</div></div><div class=tile><div class=label>Refunded (excl.)</div><div class=value>$2,583</div></div></div>
+<section class=card><h2>GMV per 10-minute block</h2><div id=chart><div class=tip id=tip></div></div>
+<details style="margin-top:10px"><summary class=muted>Table view</summary>
+<table><tr><th>Block (ET)</th><th class=num>Orders</th><th class=num>Units</th><th class=num>GMV</th>
+<th class=num>Cancelled</th><th class=num>Refunded</th></tr><tr><td>19:00–19:10</td><td class=num>63</td><td class=num>88</td><td class=num>$1,468.50</td><td class=num>5</td><td class=num>3</td></tr><tr><td>19:10–19:20</td><td class=num>110</td><td class=num>155</td><td class=num>$2,308.90</td><td class=num>7</td><td class=num>3</td></tr><tr><td>19:20–19:30</td><td class=num>95</td><td class=num>140</td><td class=num>$2,341.65</td><td class=num>4</td><td class=num>5</td></tr><tr><td>19:30–19:40</td><td class=num>118</td><td class=num>172</td><td class=num>$3,113.05</td><td class=num>5</td><td class=num>6</td></tr><tr><td>19:40–19:50</td><td class=num>105</td><td class=num>161</td><td class=num>$2,687.60</td><td class=num>3</td><td class=num>5</td></tr><tr><td>19:50–20:00</td><td class=num>103</td><td class=num>143</td><td class=num>$2,364.10</td><td class=num>5</td><td class=num>10</td></tr><tr><td>20:00–20:10</td><td class=num>105</td><td class=num>146</td><td class=num>$2,306.35</td><td class=num>7</td><td class=num>2</td></tr><tr><td>20:10–20:20</td><td class=num>107</td><td class=num>156</td><td class=num>$2,681.25</td><td class=num>7</td><td class=num>6</td></tr><tr><td>20:20–20:30</td><td class=num>116</td><td class=num>176</td><td class=num>$2,747.70</td><td class=num>5</td><td class=num>5</td></tr><tr><td>20:30–20:40</td><td class=num>151</td><td class=num>210</td><td class=num>$3,213.55</td><td class=num>13</td><td class=num>8</td></tr><tr><td>20:40–20:50</td><td class=num>137</td><td class=num>196</td><td class=num>$3,086.10</td><td class=num>2</td><td class=num>5</td></tr><tr><td>20:50–21:00</td><td class=num>87</td><td class=num>127</td><td class=num>$2,010.80</td><td class=num>6</td><td class=num>7</td></tr><tr><td>21:00–21:10</td><td class=num>76</td><td class=num>123</td><td class=num>$2,060.20</td><td class=num>11</td><td class=num>3</td></tr><tr><td>21:10–21:20</td><td class=num>83</td><td class=num>113</td><td class=num>$1,804.45</td><td class=num>3</td><td class=num>4</td></tr><tr><td>21:20–21:30</td><td class=num>77</td><td class=num>98</td><td class=num>$1,486.60</td><td class=num>7</td><td class=num>6</td></tr><tr><td>21:30–21:40</td><td class=num>91</td><td class=num>116</td><td class=num>$1,896.45</td><td class=num>6</td><td class=num>2</td></tr><tr><td>21:40–21:50</td><td class=num>79</td><td class=num>117</td><td class=num>$2,124.00</td><td class=num>11</td><td class=num>4</td></tr><tr><td>21:50–22:00</td><td class=num>97</td><td class=num>148</td><td class=num>$2,423.20</td><td class=num>4</td><td class=num>4</td></tr></table></details></section>
+<div class=grid2>
+<section class=card><h2>Products by GMV</h2><div id=products></div></section>
+<section class=card><h2>Note to the host: what to push next</h2><ol class=notes><li><strong>Repeat what worked at 8:30 PM.</strong> Sales peaked at $3,214 between 8:30 and 8:40 PM, led by Paint Marker 12 Pack selling 3.1× its usual amount. It was probably on screen then, so feature it again at about the same point in the show.</li><li><strong>Lead with Watercolor Pan Kit.</strong> It made 29% of all sales on its own. But it faded late (only 43% of its sales came in the second half), so bring it back in the last hour.</li><li><strong>Give Glitter Gel Pen Set (24 ct) its own segment.</strong> It was the steadiest seller of the night (#2 overall) without any big spike, so it sold well without a push.</li><li><strong>Plan something for 9:10–9:40 PM.</strong> The slowest 30 minutes made $1,729 per 10 minutes, against $2,340 for the whole stream. A giveaway or a flash deal would fill the dip.</li><li><strong>Check Embroidery Starter Kit stock or listing.</strong> 10% of its orders were cancelled, about twice the usual rate.</li></ol>
+<p class=muted style="font-size:12px;margin:10px 0 0">Generated from this stream's orders by report.py. Each line is a simple rule, so check it against the run-of-show.</p></section>
+</div>
+<section class=card><details><summary>Cleaning log: every raw row accounted for</summary>
+<table><tr><th>Rule</th><th class=num>Removed</th><th class=num>Remaining</th><th>Why</th></tr><tr><td>Raw rows in</td><td class=num>0</td><td class=num>2002</td><td class=muted></td></tr><tr><td>Exact duplicates</td><td class=num>1</td><td class=num>2001</td><td class=muted>The same order exported twice, not a second sale</td></tr><tr><td>Same order ID, different details</td><td class=num>0</td><td class=num>2001</td><td class=muted>Kept the latest version of the order</td></tr><tr><td>Test orders</td><td class=num>1</td><td class=num>2000</td><td class=muted>Marked &quot;TEST ORDER do not ship&quot;: not a real sale</td></tr><tr><td>Unreadable timestamp</td><td class=num>0</td><td class=num>2000</td><td class=muted>Can&#x27;t be placed in a 10-minute block</td></tr><tr><td>Outside the stream</td><td class=num>0</td><td class=num>2000</td><td class=muted>Only 19:00–22:00 ET counts as the stream</td></tr><tr><td>Missing quantity or price</td><td class=num>1</td><td class=num>1999</td><td class=muted>The sale can&#x27;t be valued, so it&#x27;s dropped rather than guessed</td></tr><tr><td>Unknown status</td><td class=num>0</td><td class=num>1999</td><td class=muted>Can&#x27;t tell whether the sale went through</td></tr><tr><td>Cancelled orders</td><td class=num>111</td><td class=num>1888</td><td class=muted>No money changed hands</td></tr><tr><td>Refunded orders</td><td class=num>88</td><td class=num>1800</td><td class=muted>The money went back to the buyer (shown separately)</td></tr></table></details></section>
+</main>
+<script>
+const D={"blocks": [{"t": "19:00", "end": "19:10", "gmv": 1468.5, "orders": 63, "units": 88, "cancelled": 5, "refunded": 3}, {"t": "19:10", "end": "19:20", "gmv": 2308.9, "orders": 110, "units": 155, "cancelled": 7, "refunded": 3}, {"t": "19:20", "end": "19:30", "gmv": 2341.65, "orders": 95, "units": 140, "cancelled": 4, "refunded": 5}, {"t": "19:30", "end": "19:40", "gmv": 3113.05, "orders": 118, "units": 172, "cancelled": 5, "refunded": 6}, {"t": "19:40", "end": "19:50", "gmv": 2687.6, "orders": 105, "units": 161, "cancelled": 3, "refunded": 5}, {"t": "19:50", "end": "20:00", "gmv": 2364.1, "orders": 103, "units": 143, "cancelled": 5, "refunded": 10}, {"t": "20:00", "end": "20:10", "gmv": 2306.35, "orders": 105, "units": 146, "cancelled": 7, "refunded": 2}, {"t": "20:10", "end": "20:20", "gmv": 2681.25, "orders": 107, "units": 156, "cancelled": 7, "refunded": 6}, {"t": "20:20", "end": "20:30", "gmv": 2747.7, "orders": 116, "units": 176, "cancelled": 5, "refunded": 5}, {"t": "20:30", "end": "20:40", "gmv": 3213.55, "orders": 151, "units": 210, "cancelled": 13, "refunded": 8}, {"t": "20:40", "end": "20:50", "gmv": 3086.1, "orders": 137, "units": 196, "cancelled": 2, "refunded": 5}, {"t": "20:50", "end": "21:00", "gmv": 2010.8, "orders": 87, "units": 127, "cancelled": 6, "refunded": 7}, {"t": "21:00", "end": "21:10", "gmv": 2060.2, "orders": 76, "units": 123, "cancelled": 11, "refunded": 3}, {"t": "21:10", "end": "21:20", "gmv": 1804.45, "orders": 83, "units": 113, "cancelled": 3, "refunded": 4}, {"t": "21:20", "end": "21:30", "gmv": 1486.6, "orders": 77, "units": 98, "cancelled": 7, "refunded": 6}, {"t": "21:30", "end": "21:40", "gmv": 1896.45, "orders": 91, "units": 116, "cancelled": 6, "refunded": 2}, {"t": "21:40", "end": "21:50", "gmv": 2124.0, "orders": 79, "units": 117, "cancelled": 11, "refunded": 4}, {"t": "21:50", "end": "22:00", "gmv": 2423.2, "orders": 97, "units": 148, "cancelled": 4, "refunded": 4}], "products": [{"name": "Watercolor Pan Kit", "gmv": 12142.2, "share": 28.8, "units": 440, "orders": 312}, {"name": "Glitter Gel Pen Set (24 ct)", "gmv": 6299.4, "share": 15.0, "units": 533, "orders": 375}, {"name": "Mini Easel Bundle", "gmv": 6286.6, "share": 14.9, "units": 187, "orders": 127}, {"name": "Chunky Yarn 6 Pack", "gmv": 5078.7, "share": 12.1, "units": 234, "orders": 164}, {"name": "Paint Marker 12 Pack", "gmv": 4007.2, "share": 9.5, "units": 272, "orders": 189}, {"name": "Washi Tape Mega Pack", "gmv": 3427.2, "share": 8.1, "units": 387, "orders": 263}, {"name": "Embroidery Starter Kit", "gmv": 2560.25, "share": 6.1, "units": 136, "orders": 95}, {"name": "Sticker Sheet Grab Bag", "gmv": 2322.9, "share": 5.5, "units": 396, "orders": 275}]}, B=D.blocks, money=v=>"$"+v.toLocaleString("en-US",{maximumFractionDigits:0});
+(function(){
+ const W=1000,H=360,m={t:28,r:8,b:30,l:52},iw=W-m.l-m.r,ih=H-m.t-m.b;
+ const max=Math.max(...B.map(b=>b.gmv))*1.1, step=Math.pow(10,Math.floor(Math.log10(max)))/2;
+ const tick=max/step>8?step*2:step, peak=B.reduce((a,b,i)=>b.gmv>B[a].gmv?i:a,0);
+ const bw=iw/B.length, y=v=>m.t+ih-v/max*ih, ns="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ svg.setAttribute("role","img"); svg.setAttribute("aria-label","Bar chart of GMV per 10-minute block");
+ const el=(t,a,txt)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
+ for(let v=0;v<=max;v+=tick){el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"var(--grid)"});
+  el("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end"},money(v))}
+ const tip=document.getElementById("tip"), box=document.getElementById("chart");
+ B.forEach((b,i)=>{const x=m.l+i*bw+1, w=bw-2, h=ih-(y(b.gmv)-m.t), r=Math.min(4,w/2);
+  el("path",{d:`M${x},${m.t+ih}V${y(b.gmv)+r}q0,-${r} ${r},-${r}h${w-2*r}q${r},0 ${r},${r}V${m.t+ih}Z`,
+   fill:i===peak?"var(--peak)":"var(--bar)"});
+  if(i%(B.length>24?3:1)===0)el("text",{x:x+w/2,y:H-10,"text-anchor":"middle"},b.t);
+  const hit=el("rect",{x:m.l+i*bw,y:m.t,width:bw,height:ih,fill:"transparent"});
+  hit.addEventListener("mousemove",e=>{const r=box.getBoundingClientRect();
+   tip.innerHTML=`<div class=muted>${b.t}–${b.end} ET</div><b>${money(b.gmv)}</b><div>${b.orders} orders · ${b.units} units</div><div class=muted>${b.cancelled} cancelled · ${b.refunded} refunded</div>`;
+   let lx=e.clientX-r.left+14; if(lx+170>r.width)lx-=190; tip.style.left=lx+"px"; tip.style.top=(e.clientY-r.top-20)+"px"; tip.style.opacity=1});
+  hit.addEventListener("mouseleave",()=>tip.style.opacity=0)});
+ el("line",{x1:m.l,x2:W-m.r,y1:m.t+ih,y2:m.t+ih,stroke:"var(--ink2)","stroke-width":1});
+ el("text",{x:m.l+peak*bw+bw/2,y:y(B[peak].gmv)-8,"text-anchor":"middle",class:"peaklbl"},"Peak "+money(B[peak].gmv));
+ box.appendChild(svg);
+})();
+(function(){
+ const P=D.products, top=P[0].gmv, root=document.getElementById("products");
+ root.innerHTML=P.map((p,i)=>`<div class=prod><span class=rank>${i+1}</span><span class=pname>${p.name}</span>
+  <span class=pval>${money(p.gmv)}</span><div class=track><div class=fill style="width:${p.gmv/top*100}%"></div></div>
+  <span class=pmeta>${p.share}% of GMV · ${p.units} units · ${p.orders} orders</span></div>`).join("");
+})();
+</script></body></html>

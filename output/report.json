@@ -1,0 +1,1165 @@
+{
+ "source": "kamp-live-orders-sample.csv",
+ "rawRows": 2002,
+ "date": "Nov 14, 2026",
+ "window": "19:00–22:00 ET",
+ "total": 42124.45,
+ "orders": 1800,
+ "aov": 23.4,
+ "refundedGmv": 2582.6,
+ "refundedOrders": 88,
+ "cancelledOrders": 111,
+ "blocks": [
+  "19:00",
+  "19:10",
+  "19:20",
+  "19:30",
+  "19:40",
+  "19:50",
+  "20:00",
+  "20:10",
+  "20:20",
+  "20:30",
+  "20:40",
+  "20:50",
+  "21:00",
+  "21:10",
+  "21:20",
+  "21:30",
+  "21:40",
+  "21:50"
+ ],
+ "blockTable": [
+  {
+   "start": "19:00",
+   "end": "19:10",
+   "gmv": 1468.5,
+   "orders": 63,
+   "units": 88,
+   "cancelled": 5,
+   "refunded": 3
+  },
+  {
+   "start": "19:10",
+   "end": "19:20",
+   "gmv": 2308.9,
+   "orders": 110,
+   "units": 155,
+   "cancelled": 7,
+   "refunded": 3
+  },
+  {
+   "start": "19:20",
+   "end": "19:30",
+   "gmv": 2341.65,
+   "orders": 95,
+   "units": 140,
+   "cancelled": 4,
+   "refunded": 5
+  },
+  {
+   "start": "19:30",
+   "end": "19:40",
+   "gmv": 3113.05,
+   "orders": 118,
+   "units": 172,
+   "cancelled": 5,
+   "refunded": 6
+  },
+  {
+   "start": "19:40",
+   "end": "19:50",
+   "gmv": 2687.6,
+   "orders": 105,
+   "units": 161,
+   "cancelled": 3,
+   "refunded": 5
+  },
+  {
+   "start": "19:50",
+   "end": "20:00",
+   "gmv": 2364.1,
+   "orders": 103,
+   "units": 143,
+   "cancelled": 5,
+   "refunded": 10
+  },
+  {
+   "start": "20:00",
+   "end": "20:10",
+   "gmv": 2306.35,
+   "orders": 105,
+   "units": 146,
+   "cancelled": 7,
+   "refunded": 2
+  },
+  {
+   "start": "20:10",
+   "end": "20:20",
+   "gmv": 2681.25,
+   "orders": 107,
+   "units": 156,
+   "cancelled": 7,
+   "refunded": 6
+  },
+  {
+   "start": "20:20",
+   "end": "20:30",
+   "gmv": 2747.7,
+   "orders": 116,
+   "units": 176,
+   "cancelled": 5,
+   "refunded": 5
+  },
+  {
+   "start": "20:30",
+   "end": "20:40",
+   "gmv": 3213.55,
+   "orders": 151,
+   "units": 210,
+   "cancelled": 13,
+   "refunded": 8
+  },
+  {
+   "start": "20:40",
+   "end": "20:50",
+   "gmv": 3086.1,
+   "orders": 137,
+   "units": 196,
+   "cancelled": 2,
+   "refunded": 5
+  },
+  {
+   "start": "20:50",
+   "end": "21:00",
+   "gmv": 2010.8,
+   "orders": 87,
+   "units": 127,
+   "cancelled": 6,
+   "refunded": 7
+  },
+  {
+   "start": "21:00",
+   "end": "21:10",
+   "gmv": 2060.2,
+   "orders": 76,
+   "units": 123,
+   "cancelled": 11,
+   "refunded": 3
+  },
+  {
+   "start": "21:10",
+   "end": "21:20",
+   "gmv": 1804.45,
+   "orders": 83,
+   "units": 113,
+   "cancelled": 3,
+   "refunded": 4
+  },
+  {
+   "start": "21:20",
+   "end": "21:30",
+   "gmv": 1486.6,
+   "orders": 77,
+   "units": 98,
+   "cancelled": 7,
+   "refunded": 6
+  },
+  {
+   "start": "21:30",
+   "end": "21:40",
+   "gmv": 1896.45,
+   "orders": 91,
+   "units": 116,
+   "cancelled": 6,
+   "refunded": 2
+  },
+  {
+   "start": "21:40",
+   "end": "21:50",
+   "gmv": 2124.0,
+   "orders": 79,
+   "units": 117,
+   "cancelled": 11,
+   "refunded": 4
+  },
+  {
+   "start": "21:50",
+   "end": "22:00",
+   "gmv": 2423.2,
+   "orders": 97,
+   "units": 148,
+   "cancelled": 4,
+   "refunded": 4
+  }
+ ],
+ "products": [
+  {
+   "name": "Watercolor Pan Kit",
+   "short": "Watercolor",
+   "gmv": 12142.2,
+   "share": 28.8,
+   "units": 440,
+   "orders": 312,
+   "cancelled": 24,
+   "refunded": 12
+  },
+  {
+   "name": "Glitter Gel Pen Set (24 ct)",
+   "short": "Gel Pens",
+   "gmv": 6299.4,
+   "share": 15.0,
+   "units": 533,
+   "orders": 375,
+   "cancelled": 21,
+   "refunded": 19
+  },
+  {
+   "name": "Mini Easel Bundle",
+   "short": "Mini Easel",
+   "gmv": 6286.6,
+   "share": 14.9,
+   "units": 187,
+   "orders": 127,
+   "cancelled": 7,
+   "refunded": 9
+  },
+  {
+   "name": "Chunky Yarn 6 Pack",
+   "short": "Chunky Yarn",
+   "gmv": 5078.7,
+   "share": 12.1,
+   "units": 234,
+   "orders": 164,
+   "cancelled": 9,
+   "refunded": 8
+  },
+  {
+   "name": "Paint Marker 12 Pack",
+   "short": "Paint Markers",
+   "gmv": 4007.2,
+   "share": 9.5,
+   "units": 272,
+   "orders": 189,
+   "cancelled": 6,
+   "refunded": 8
+  },
+  {
+   "name": "Washi Tape Mega Pack",
+   "short": "Washi Tape",
+   "gmv": 3427.2,
+   "share": 8.1,
+   "units": 387,
+   "orders": 263,
+   "cancelled": 15,
+   "refunded": 19
+  },
+  {
+   "name": "Embroidery Starter Kit",
+   "short": "Embroidery",
+   "gmv": 2560.25,
+   "share": 6.1,
+   "units": 136,
+   "orders": 95,
+   "cancelled": 11,
+   "refunded": 2
+  },
+  {
+   "name": "Sticker Sheet Grab Bag",
+   "short": "Stickers",
+   "gmv": 2322.9,
+   "share": 5.5,
+   "units": 396,
+   "orders": 275,
+   "cancelled": 18,
+   "refunded": 11
+  }
+ ],
+ "cells": [
+  [
+   {
+    "gmv": 336.0,
+    "orders": 8,
+    "units": 12
+   },
+   {
+    "gmv": 743.4,
+    "orders": 17,
+    "units": 27
+   },
+   {
+    "gmv": 819.0,
+    "orders": 21,
+    "units": 30
+   },
+   {
+    "gmv": 1260.0,
+    "orders": 32,
+    "units": 46
+   },
+   {
+    "gmv": 792.4,
+    "orders": 21,
+    "units": 29
+   },
+   {
+    "gmv": 683.2,
+    "orders": 16,
+    "units": 25
+   },
+   {
+    "gmv": 630.0,
+    "orders": 15,
+    "units": 23
+   },
+   {
+    "gmv": 911.4,
+    "orders": 23,
+    "units": 33
+   },
+   {
+    "gmv": 723.8,
+    "orders": 18,
+    "units": 26
+   },
+   {
+    "gmv": 835.8,
+    "orders": 24,
+    "units": 30
+   },
+   {
+    "gmv": 770.0,
+    "orders": 19,
+    "units": 28
+   },
+   {
+    "gmv": 550.2,
+    "orders": 15,
+    "units": 20
+   },
+   {
+    "gmv": 723.8,
+    "orders": 15,
+    "units": 26
+   },
+   {
+    "gmv": 361.2,
+    "orders": 11,
+    "units": 13
+   },
+   {
+    "gmv": 249.2,
+    "orders": 9,
+    "units": 9
+   },
+   {
+    "gmv": 476.0,
+    "orders": 16,
+    "units": 17
+   },
+   {
+    "gmv": 579.6,
+    "orders": 14,
+    "units": 21
+   },
+   {
+    "gmv": 697.2,
+    "orders": 18,
+    "units": 25
+   }
+  ],
+  [
+   {
+    "gmv": 235.2,
+    "orders": 16,
+    "units": 20
+   },
+   {
+    "gmv": 453.0,
+    "orders": 28,
+    "units": 38
+   },
+   {
+    "gmv": 265.8,
+    "orders": 19,
+    "units": 23
+   },
+   {
+    "gmv": 386.4,
+    "orders": 22,
+    "units": 33
+   },
+   {
+    "gmv": 225.6,
+    "orders": 11,
+    "units": 19
+   },
+   {
+    "gmv": 451.2,
+    "orders": 25,
+    "units": 38
+   },
+   {
+    "gmv": 376.8,
+    "orders": 25,
+    "units": 32
+   },
+   {
+    "gmv": 240.0,
+    "orders": 13,
+    "units": 21
+   },
+   {
+    "gmv": 500.4,
+    "orders": 30,
+    "units": 42
+   },
+   {
+    "gmv": 484.8,
+    "orders": 31,
+    "units": 41
+   },
+   {
+    "gmv": 475.2,
+    "orders": 31,
+    "units": 40
+   },
+   {
+    "gmv": 226.8,
+    "orders": 12,
+    "units": 19
+   },
+   {
+    "gmv": 345.0,
+    "orders": 17,
+    "units": 29
+   },
+   {
+    "gmv": 259.8,
+    "orders": 15,
+    "units": 22
+   },
+   {
+    "gmv": 320.4,
+    "orders": 22,
+    "units": 27
+   },
+   {
+    "gmv": 344.4,
+    "orders": 22,
+    "units": 29
+   },
+   {
+    "gmv": 365.4,
+    "orders": 18,
+    "units": 31
+   },
+   {
+    "gmv": 343.2,
+    "orders": 18,
+    "units": 29
+   }
+  ],
+  [
+   {
+    "gmv": 170.0,
+    "orders": 4,
+    "units": 5
+   },
+   {
+    "gmv": 130.9,
+    "orders": 4,
+    "units": 4
+   },
+   {
+    "gmv": 306.0,
+    "orders": 5,
+    "units": 9
+   },
+   {
+    "gmv": 476.0,
+    "orders": 9,
+    "units": 14
+   },
+   {
+    "gmv": 476.0,
+    "orders": 8,
+    "units": 14
+   },
+   {
+    "gmv": 408.0,
+    "orders": 11,
+    "units": 12
+   },
+   {
+    "gmv": 374.0,
+    "orders": 7,
+    "units": 11
+   },
+   {
+    "gmv": 408.0,
+    "orders": 8,
+    "units": 12
+   },
+   {
+    "gmv": 300.9,
+    "orders": 6,
+    "units": 9
+   },
+   {
+    "gmv": 477.7,
+    "orders": 10,
+    "units": 15
+   },
+   {
+    "gmv": 431.8,
+    "orders": 9,
+    "units": 13
+   },
+   {
+    "gmv": 433.5,
+    "orders": 10,
+    "units": 13
+   },
+   {
+    "gmv": 234.6,
+    "orders": 5,
+    "units": 7
+   },
+   {
+    "gmv": 166.6,
+    "orders": 4,
+    "units": 5
+   },
+   {
+    "gmv": 336.6,
+    "orders": 7,
+    "units": 10
+   },
+   {
+    "gmv": 306.0,
+    "orders": 6,
+    "units": 9
+   },
+   {
+    "gmv": 442.0,
+    "orders": 7,
+    "units": 13
+   },
+   {
+    "gmv": 408.0,
+    "orders": 7,
+    "units": 12
+   }
+  ],
+  [
+   {
+    "gmv": 352.0,
+    "orders": 10,
+    "units": 16
+   },
+   {
+    "gmv": 66.0,
+    "orders": 3,
+    "units": 3
+   },
+   {
+    "gmv": 298.1,
+    "orders": 11,
+    "units": 14
+   },
+   {
+    "gmv": 302.5,
+    "orders": 11,
+    "units": 14
+   },
+   {
+    "gmv": 370.7,
+    "orders": 12,
+    "units": 17
+   },
+   {
+    "gmv": 286.0,
+    "orders": 10,
+    "units": 13
+   },
+   {
+    "gmv": 188.1,
+    "orders": 6,
+    "units": 9
+   },
+   {
+    "gmv": 481.8,
+    "orders": 15,
+    "units": 22
+   },
+   {
+    "gmv": 435.6,
+    "orders": 14,
+    "units": 20
+   },
+   {
+    "gmv": 220.0,
+    "orders": 7,
+    "units": 10
+   },
+   {
+    "gmv": 371.8,
+    "orders": 11,
+    "units": 17
+   },
+   {
+    "gmv": 232.1,
+    "orders": 9,
+    "units": 11
+   },
+   {
+    "gmv": 194.7,
+    "orders": 5,
+    "units": 9
+   },
+   {
+    "gmv": 349.8,
+    "orders": 9,
+    "units": 16
+   },
+   {
+    "gmv": 154.0,
+    "orders": 6,
+    "units": 7
+   },
+   {
+    "gmv": 282.7,
+    "orders": 11,
+    "units": 13
+   },
+   {
+    "gmv": 308.0,
+    "orders": 9,
+    "units": 14
+   },
+   {
+    "gmv": 184.8,
+    "orders": 5,
+    "units": 9
+   }
+  ],
+  [
+   {
+    "gmv": 107.2,
+    "orders": 5,
+    "units": 7
+   },
+   {
+    "gmv": 192.0,
+    "orders": 8,
+    "units": 12
+   },
+   {
+    "gmv": 208.0,
+    "orders": 9,
+    "units": 13
+   },
+   {
+    "gmv": 144.0,
+    "orders": 7,
+    "units": 9
+   },
+   {
+    "gmv": 256.0,
+    "orders": 10,
+    "units": 16
+   },
+   {
+    "gmv": 144.0,
+    "orders": 5,
+    "units": 9
+   },
+   {
+    "gmv": 271.2,
+    "orders": 11,
+    "units": 18
+   },
+   {
+    "gmv": 158.4,
+    "orders": 7,
+    "units": 10
+   },
+   {
+    "gmv": 240.0,
+    "orders": 7,
+    "units": 15
+   },
+   {
+    "gmv": 567.2,
+    "orders": 32,
+    "units": 44
+   },
+   {
+    "gmv": 597.6,
+    "orders": 30,
+    "units": 48
+   },
+   {
+    "gmv": 144.0,
+    "orders": 8,
+    "units": 9
+   },
+   {
+    "gmv": 192.0,
+    "orders": 9,
+    "units": 12
+   },
+   {
+    "gmv": 160.0,
+    "orders": 8,
+    "units": 10
+   },
+   {
+    "gmv": 110.4,
+    "orders": 5,
+    "units": 7
+   },
+   {
+    "gmv": 169.6,
+    "orders": 8,
+    "units": 11
+   },
+   {
+    "gmv": 144.0,
+    "orders": 9,
+    "units": 9
+   },
+   {
+    "gmv": 201.6,
+    "orders": 11,
+    "units": 13
+   }
+  ],
+  [
+   {
+    "gmv": 115.2,
+    "orders": 9,
+    "units": 13
+   },
+   {
+    "gmv": 284.4,
+    "orders": 21,
+    "units": 32
+   },
+   {
+    "gmv": 209.25,
+    "orders": 14,
+    "units": 24
+   },
+   {
+    "gmv": 267.3,
+    "orders": 21,
+    "units": 30
+   },
+   {
+    "gmv": 219.6,
+    "orders": 16,
+    "units": 25
+   },
+   {
+    "gmv": 166.5,
+    "orders": 15,
+    "units": 19
+   },
+   {
+    "gmv": 267.75,
+    "orders": 23,
+    "units": 30
+   },
+   {
+    "gmv": 193.05,
+    "orders": 18,
+    "units": 22
+   },
+   {
+    "gmv": 189.0,
+    "orders": 14,
+    "units": 21
+   },
+   {
+    "gmv": 299.25,
+    "orders": 22,
+    "units": 34
+   },
+   {
+    "gmv": 117.0,
+    "orders": 10,
+    "units": 13
+   },
+   {
+    "gmv": 179.1,
+    "orders": 10,
+    "units": 20
+   },
+   {
+    "gmv": 162.0,
+    "orders": 9,
+    "units": 18
+   },
+   {
+    "gmv": 141.75,
+    "orders": 13,
+    "units": 16
+   },
+   {
+    "gmv": 132.3,
+    "orders": 12,
+    "units": 15
+   },
+   {
+    "gmv": 192.15,
+    "orders": 16,
+    "units": 22
+   },
+   {
+    "gmv": 79.2,
+    "orders": 5,
+    "units": 9
+   },
+   {
+    "gmv": 212.4,
+    "orders": 15,
+    "units": 24
+   }
+  ],
+  [
+   {
+    "gmv": 95.0,
+    "orders": 3,
+    "units": 5
+   },
+   {
+    "gmv": 302.1,
+    "orders": 12,
+    "units": 16
+   },
+   {
+    "gmv": 114.0,
+    "orders": 4,
+    "units": 6
+   },
+   {
+    "gmv": 181.45,
+    "orders": 6,
+    "units": 10
+   },
+   {
+    "gmv": 152.0,
+    "orders": 6,
+    "units": 8
+   },
+   {
+    "gmv": 95.0,
+    "orders": 4,
+    "units": 5
+   },
+   {
+    "gmv": 95.0,
+    "orders": 4,
+    "units": 5
+   },
+   {
+    "gmv": 114.0,
+    "orders": 4,
+    "units": 6
+   },
+   {
+    "gmv": 150.1,
+    "orders": 7,
+    "units": 8
+   },
+   {
+    "gmv": 171.0,
+    "orders": 5,
+    "units": 9
+   },
+   {
+    "gmv": 152.0,
+    "orders": 6,
+    "units": 8
+   },
+   {
+    "gmv": 57.0,
+    "orders": 3,
+    "units": 3
+   },
+   {
+    "gmv": 112.1,
+    "orders": 5,
+    "units": 6
+   },
+   {
+    "gmv": 266.0,
+    "orders": 8,
+    "units": 14
+   },
+   {
+    "gmv": 76.0,
+    "orders": 3,
+    "units": 4
+   },
+   {
+    "gmv": 55.1,
+    "orders": 2,
+    "units": 3
+   },
+   {
+    "gmv": 131.1,
+    "orders": 5,
+    "units": 7
+   },
+   {
+    "gmv": 241.3,
+    "orders": 8,
+    "units": 13
+   }
+  ],
+  [
+   {
+    "gmv": 57.9,
+    "orders": 8,
+    "units": 10
+   },
+   {
+    "gmv": 137.1,
+    "orders": 17,
+    "units": 23
+   },
+   {
+    "gmv": 121.5,
+    "orders": 12,
+    "units": 21
+   },
+   {
+    "gmv": 95.4,
+    "orders": 10,
+    "units": 16
+   },
+   {
+    "gmv": 195.3,
+    "orders": 21,
+    "units": 33
+   },
+   {
+    "gmv": 130.2,
+    "orders": 17,
+    "units": 22
+   },
+   {
+    "gmv": 103.5,
+    "orders": 14,
+    "units": 18
+   },
+   {
+    "gmv": 174.6,
+    "orders": 19,
+    "units": 30
+   },
+   {
+    "gmv": 207.9,
+    "orders": 20,
+    "units": 35
+   },
+   {
+    "gmv": 157.8,
+    "orders": 20,
+    "units": 27
+   },
+   {
+    "gmv": 170.7,
+    "orders": 21,
+    "units": 29
+   },
+   {
+    "gmv": 188.1,
+    "orders": 20,
+    "units": 32
+   },
+   {
+    "gmv": 96.0,
+    "orders": 11,
+    "units": 16
+   },
+   {
+    "gmv": 99.3,
+    "orders": 15,
+    "units": 17
+   },
+   {
+    "gmv": 107.7,
+    "orders": 13,
+    "units": 19
+   },
+   {
+    "gmv": 70.5,
+    "orders": 10,
+    "units": 12
+   },
+   {
+    "gmv": 74.7,
+    "orders": 12,
+    "units": 13
+   },
+   {
+    "gmv": 134.7,
+    "orders": 15,
+    "units": 23
+   }
+  ]
+ ],
+ "cleaning": [
+  {
+   "rule": "Exact duplicates",
+   "short": "duplicate",
+   "removed": 1,
+   "remaining": 2001,
+   "reason": "The same order exported twice, not a second sale",
+   "examples": [
+    "KO-10301"
+   ]
+  },
+  {
+   "rule": "Same order ID, different details",
+   "short": "conflicting copy of an order",
+   "removed": 0,
+   "remaining": 2001,
+   "reason": "Kept the latest version of the order",
+   "examples": []
+  },
+  {
+   "rule": "Test orders",
+   "short": "test order",
+   "removed": 1,
+   "remaining": 2000,
+   "reason": "Marked \"TEST ORDER do not ship\": not a real sale",
+   "examples": [
+    "KO-TEST1"
+   ]
+  },
+  {
+   "rule": "Unreadable timestamp",
+   "short": "row with an unreadable date",
+   "removed": 0,
+   "remaining": 2000,
+   "reason": "Can't be placed in a 10-minute block",
+   "examples": []
+  },
+  {
+   "rule": "Outside the stream",
+   "short": "order from outside the stream",
+   "removed": 0,
+   "remaining": 2000,
+   "reason": "Only 19:00–22:00 ET counts as the stream",
+   "examples": []
+  },
+  {
+   "rule": "Missing quantity or price",
+   "short": "row with no quantity",
+   "removed": 1,
+   "remaining": 1999,
+   "reason": "The sale can't be valued, so it's dropped rather than guessed",
+   "examples": [
+    "KO-11100"
+   ]
+  },
+  {
+   "rule": "Unknown status",
+   "short": "row with an unknown status",
+   "removed": 0,
+   "remaining": 1999,
+   "reason": "Can't tell whether the sale went through",
+   "examples": []
+  },
+  {
+   "rule": "Cancelled orders",
+   "short": "cancelled",
+   "removed": 111,
+   "remaining": 1888,
+   "reason": "No money changed hands",
+   "examples": []
+  },
+  {
+   "rule": "Refunded orders",
+   "short": "refunded",
+   "removed": 88,
+   "remaining": 1800,
+   "reason": "The money went back to the buyer (shown separately)",
+   "examples": []
+  }
+ ],
+ "fixes": [
+  {
+   "issue": "Timestamp in a different format, with no timezone",
+   "short": "a date in a different format",
+   "rows": 1,
+   "action": "Read as stream time (ET), like every other row",
+   "examples": [
+    "KO-11300"
+   ]
+  },
+  {
+   "issue": "Price written as text (e.g. \"$6.00\")",
+   "short": "a price typed with a $ sign",
+   "rows": 1,
+   "action": "Removed the $ and read the number",
+   "examples": [
+    "KO-10700"
+   ]
+  },
+  {
+   "issue": "Status with extra spaces or capitals",
+   "short": "a status with extra spaces",
+   "rows": 1,
+   "action": "Tidied to the standard value (e.g. \"completed\")",
+   "examples": [
+    "KO-10900"
+   ]
+  }
+ ],
+ "notes": [
+  "**Repeat what worked at 8:30 PM.** Sales peaked at $3,214 between 8:30 and 8:40 PM, led by Paint Marker 12 Pack selling 3.1× its usual amount. It was probably on screen then, so feature it again at about the same point in the show.",
+  "**Lead with Watercolor Pan Kit.** It made 29% of all sales on its own. But it faded late (only 43% of its sales came in the second half), so bring it back in the last hour.",
+  "**Give Glitter Gel Pen Set (24 ct) its own segment.** It was the steadiest seller of the night (#2 overall) without any big spike, so it sold well without a push.",
+  "**Plan something for 9:10–9:40 PM.** The slowest 30 minutes made $1,729 per 10 minutes, against $2,340 for the whole stream. A giveaway or a flash deal would fill the dip.",
+  "**Check Embroidery Starter Kit stock or listing.** 10% of its orders were cancelled, about twice the usual rate."
+ ],
+ "caveats": [
+  "#2 and #3 are only $12.80 apart. If refunded orders were counted, Mini Easel ($6,933) would edge ahead of Gel Pens ($6,667), because Gel Pens had more refunds. The same three products make the top 3 either way."
+ ],
+ "checks": [
+  {
+   "label": "The 10-minute blocks add up to total GMV",
+   "ok": true
+  },
+  {
+   "label": "The products add up to total GMV",
+   "ok": true
+  },
+  {
+   "label": "Every raw row is accounted for (2,002 in = 202 removed + 1,800 counted)",
+   "ok": true
+  },
+  {
+   "label": "No timestamp was silently lost while parsing",
+   "ok": true
+  },
+  {
+   "label": "Discounts are a dollar amount for the whole line: all 294 are exactly 10%, 15% or 25% of qty × price",
+   "ok": true
+  },
+  {
+   "label": "Hand check KO-10010: 1 × $6.00 − $0.90 = $5.10",
+   "ok": true
+  },
+  {
+   "label": "Hand check KO-10012: 2 × $9.00 − $1.80 = $16.20",
+   "ok": true
+  }
+ ]
+}
